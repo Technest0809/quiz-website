@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .quiz-container {
+      background: white;
+      width: 100%;
+      max-width: 800px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .question {
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .question h3 {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 22px;
+      text-align: center;
+      font-weight: bold;
+      line-height: 1.8;
+    }
+
+    .correct {
+      color: green;
+      font-weight: bold;
+    }
+
+    .incorrect {
+      color: red;
+      font-weight: bold;
+    }
+
+    .answer-review {
+      margin-top: 30px;
+      padding: 15px;
+      background: #fafafa;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+
+    .answer-item {
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Math Quiz</h1>
+
+    <form id="quizForm"></form>
+
+    <button type="button" onclick="submitQuiz()">Submit Quiz</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: 'What is 15 × 12?',
+        options: ['160', '180', '190', '200'],
+        answer: '180'
+      },
+      {
+        q: 'Solve: 2x + 5 = 15',
+        options: ['2', '3', '5', '10'],
+        answer: '5'
+      },
+      {
+        q: 'What is the square root of 144?',
+        options: ['10', '11', '12', '14'],
+        answer: '12'
+      },
+      {
+        q: 'Simplify: 3/4 + 1/2',
+        options: ['1/2', '5/4', '3/2', '7/4'],
+        answer: '5/4'
+      },
+      {
+        q: 'What is 25% of 200?',
+        options: ['25', '40', '50', '60'],
+        answer: '50'
+      },
+      {
+        q: 'What is the value of π approximately?',
+        options: ['2.14', '3.14', '4.14', '5.14'],
+        answer: '3.14'
+      },
+      {
+        q: 'A triangle has angles 60°, 60°, 60°. What type is it?',
+        options: ['Scalene', 'Right', 'Equilateral', 'Isosceles'],
+        answer: 'Equilateral'
+      },
+      {
+        q: 'What is 9²?',
+        options: ['18', '72', '81', '99'],
+        answer: '81'
+      },
+      {
+        q: 'Solve: 7 + 3 × 2',
+        options: ['20', '13', '16', '10'],
+        answer: '13'
+      },
+      {
+        q: 'If a car travels 60 km in 1 hour, how far in 3 hours?',
+        options: ['120 km', '150 km', '180 km', '200 km'],
+        answer: '180 km'
+      },
+      {
+        q: 'What is the perimeter of a square with side 5 cm?',
+        options: ['10 cm', '15 cm', '20 cm', '25 cm'],
+        answer: '20 cm'
+      },
+      {
+        q: 'Convert 0.75 into percentage.',
+        options: ['25%', '50%', '75%', '100%'],
+        answer: '75%'
+      },
+      {
+        q: 'What is 2³?',
+        options: ['4', '6', '8', '12'],
+        answer: '8'
+      },
+      {
+        q: 'Solve: 100 ÷ 5',
+        options: ['10', '15', '20', '25'],
+        answer: '20'
+      },
+      {
+        q: 'Which is a prime number?',
+        options: ['4', '6', '9', '11'],
+        answer: '11'
+      },
+      {
+        q: 'What is the area of rectangle 5 × 8?',
+        options: ['13', '20', '30', '40'],
+        answer: '40'
+      },
+      {
+        q: 'Simplify: 18/6',
+        options: ['2', '3', '4', '6'],
+        answer: '3'
+      },
+      {
+        q: 'What is the cube of 3?',
+        options: ['9', '18', '27', '36'],
+        answer: '27'
+      },
+      {
+        q: 'Which is greater?',
+        options: ['0.2', '0.02', '0.002', '0.0002'],
+        answer: '0.2'
+      },
+      {
+        q: 'Find the average of 10, 20, 30.',
+        options: ['10', '15', '20', '30'],
+        answer: '20'
+      },
+      {
+        q: 'Solve: 50 - 17',
+        options: ['23', '33', '43', '53'],
+        answer: '33'
+      },
+      {
+        q: 'A shop gives 10% discount on ₹500. Final price?',
+        options: ['₹400', '₹450', '₹475', '₹490'],
+        answer: '₹450'
+      },
+      {
+        q: 'What is 7 × 8?',
+        options: ['54', '56', '58', '64'],
+        answer: '56'
+      },
+      {
+        q: 'What is the next number: 2, 4, 8, 16, ?',
+        options: ['20', '24', '32', '36'],
+        answer: '32'
+      },
+      {
+        q: 'Solve: x/2 = 10',
+        options: ['5', '10', '15', '20'],
+        answer: '20'
+      }
+    ];
+
+    const form = document.getElementById('quizForm');
+
+    questions.forEach((question, index) => {
+      const div = document.createElement('div');
+      div.classList.add('question');
+
+      div.innerHTML = `
+        <h3>${index + 1}. ${question.q}</h3>
+        ${question.options.map((option, optionIndex) => `
+          <label>
+            <input type="radio" name="q${index}" value="${option}">
+            ${String.fromCharCode(65 + optionIndex)}. ${option}
+          </label>
+        `).join('')}
+      `;
+
+      form.appendChild(div);
+    });
+
+    function submitQuiz() {
+      let score = 0;
+      let unanswered = [];
+      let reviewHTML = '<div class="answer-review"><h2>Answer Review</h2>';
+
+      questions.forEach((question, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+
+        if (!selected) {
+          unanswered.push(index + 1);
+          return;
+        }
+
+        const userAnswer = selected.value;
+        const isCorrect = userAnswer === question.answer;
+
+        if (isCorrect) {
+          score++;
+        }
+
+        reviewHTML += `
+          <div class="answer-item">
+            <strong>Q${index + 1}. ${question.q}</strong><br>
+            Your Answer: <span class="${isCorrect ? 'correct' : 'incorrect'}">${userAnswer}</span><br>
+            Correct Answer: <span class="correct">${question.answer}</span><br>
+            Result: <span class="${isCorrect ? 'correct' : 'incorrect'}">
+              ${isCorrect ? 'Correct' : 'Incorrect'}
+            </span>
+          </div>
+        `;
+      });
+
+      if (unanswered.length > 0) {
+        alert(`Please answer all questions before submitting. Missing Questions: ${unanswered.join(', ')}`);
+        return;
+      }
+
+      reviewHTML += '</div>';
+
+      document.getElementById('result').innerHTML =
+        `You scored ${score} out of ${questions.length}` + reviewHTML;
+
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
